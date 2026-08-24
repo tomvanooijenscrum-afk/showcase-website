@@ -4,6 +4,19 @@ const position = { x: 110, y: 120 };
 const velocity = { x: 2.8, y: 2.2 };
 let rotation = -28;
 
+const tileColors = [
+  { background: '#e8bd58', text: '#11100e' },
+  { background: '#d8dbd5', text: '#11100e' },
+  { background: '#272725', text: '#f8f7f3' },
+];
+
+const shuffledTileColors = [...tileColors].sort(() => Math.random() - 0.5);
+document.querySelectorAll('.project-card').forEach((card, index) => {
+  const color = shuffledTileColors[index % shuffledTileColors.length];
+  card.style.setProperty('--tile-bg', color.background);
+  card.style.setProperty('--tile-color', color.text);
+});
+
 function bounceBall() {
   position.x += velocity.x;
   position.y += velocity.y;
